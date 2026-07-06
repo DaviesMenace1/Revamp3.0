@@ -1,0 +1,70 @@
+'use client'
+
+import { Card, CardContent, CardHeader } from '@/components/ui/card'
+import { Badge } from '@/components/ui/badge'
+
+export function FeaturedProjects() {
+  const projects = [
+    {
+      title: 'Modern Penthouse',
+      category: 'Residential',
+      image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=400&h=300&fit=crop',
+    },
+    {
+      title: 'Corporate Office',
+      category: 'Commercial',
+      image: 'https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=400&h=300&fit=crop',
+    },
+    {
+      title: 'Luxury Resort',
+      category: 'Hospitality',
+      image: 'https://images.unsplash.com/photo-1611137814840-551a3605c5f6?w=400&h=300&fit=crop',
+    },
+    {
+      title: 'Heritage Renovation',
+      category: 'Residential',
+      image: 'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&h=300&fit=crop',
+    },
+  ]
+
+  return (
+    <section className="py-20 px-4 bg-background">
+      <div className="max-w-7xl mx-auto">
+        <div className="text-center mb-16">
+          <h2 className="font-serif text-4xl md:text-5xl font-bold text-foreground mb-4">
+            Featured Projects
+          </h2>
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+            Discover our portfolio of refined spaces
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {projects.map((project, idx) => (
+            <Card
+              key={idx}
+              className="border-border overflow-hidden hover:shadow-lg transition-shadow group cursor-pointer"
+            >
+              <div className="relative overflow-hidden bg-muted h-64">
+                <img
+                  src={project.image}
+                  alt={project.title}
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                />
+                <div className="absolute inset-0 bg-black/40 group-hover:bg-black/50 transition-colors" />
+                <Badge className="absolute bottom-4 left-4 bg-accent text-accent-foreground">
+                  {project.category}
+                </Badge>
+              </div>
+              <CardHeader>
+                <h3 className="font-semibold text-foreground group-hover:text-accent transition-colors">
+                  {project.title}
+                </h3>
+              </CardHeader>
+            </Card>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}

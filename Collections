@@ -1,0 +1,60 @@
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { ArrowRight } from "lucide-react";
+
+const collections = [
+  { id: 1, name: "Living Room", description: "Sofas, chairs, tables, and accessories", products: 245 },
+  { id: 2, name: "Dining", description: "Dining tables, chairs, and serving pieces", products: 189 },
+  { id: 3, name: "Bedroom", description: "Beds, nightstands, and bedroom furniture", products: 156 },
+  { id: 4, name: "Kitchen", description: "Kitchen islands, bar stools, and storage", products: 134 },
+  { id: 5, name: "Bathroom", description: "Vanities, mirrors, and bathroom accessories", products: 98 },
+  { id: 6, name: "Lighting", description: "Chandeliers, pendants, and floor lamps", products: 267 },
+  { id: 7, name: "Office", description: "Desks, chairs, and office accessories", products: 112 },
+  { id: 8, name: "Outdoor", description: "Patio furniture and garden accessories", products: 89 },
+];
+
+export default function Collections() {
+  return (
+    <div className="min-h-screen bg-background">
+      {/* Header */}
+      <div className="bg-muted/30 py-16">
+        <div className="container space-y-8">
+          <div className="text-center space-y-4">
+            <h1 className="text-5xl md:text-6xl font-serif font-bold">Collections</h1>
+            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+              Curated collections of luxury furnishings and decor for every room
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* Collections Grid */}
+      <div className="container py-24">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {collections.map((collection) => (
+            <Card
+              key={collection.id}
+              className="overflow-hidden hover:shadow-lg transition-shadow cursor-pointer group"
+            >
+              <div className="relative overflow-hidden bg-muted aspect-square group-hover:bg-muted/80 transition-colors flex items-center justify-center">
+                <div className="text-center">
+                  <div className="text-5xl font-serif font-bold text-primary/40">{collection.name.charAt(0)}</div>
+                </div>
+              </div>
+              <CardHeader>
+                <CardTitle className="font-serif">{collection.name}</CardTitle>
+                <CardDescription className="text-xs">{collection.products} products</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm text-muted-foreground mb-4">{collection.description}</p>
+                <Button variant="ghost" className="text-accent p-0 text-sm">
+                  Explore <ArrowRight className="ml-2 w-3 h-3" />
+                </Button>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}

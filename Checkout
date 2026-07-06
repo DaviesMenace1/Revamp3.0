@@ -1,0 +1,429 @@
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { CreditCard, Truck, Lock } from "lucide-react";
+
+/**
+ * Checkout page with Flutterwave payment integration
+ */
+export default function Checkout() {
+  const [step, setStep] = useState<"shipping" | "payment" | "confirmation">("shipping");
+  const [formData, setFormData] = useState({
+    firstName: "",
+    lastName: "",
+    email: "",
+    phone: "",
+    address: "",
+    city: "",
+    state: "",
+    zipCode: "",
+    country: "",
+    notes: "",
+  });
+  const [paymentMethod, setPaymentMethod] = useState<"card" | "mobile" | "bank">("card");
+  const [isProcessing, setIsProcessing] = useState(false);
+
+  const cartTotal = 7000; // Mock total from cart
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleShippingSubmit = () => {
+    if (
+      formData.firstName &&
+      formData.lastName &&
+      formData.email &&
+      formData.address &&
+      formData.city &&
+      formData.country
+    ) {
+      setStep("payment");
+    }
+  };
+
+  const handlePaymentSubmit = async () => {
+    setIsProcessing(true);
+
+    // Simulate Flutterwave payment processing
+    setTimeout(() => {
+      setIsProcessing(false);
+      setStep("confirmation");
+    }, 2000);
+  };
+
+  if (step === "confirmation") {
+    return (
+      <div className="min-h-screen bg-background">
+        <nav className="sticky top-0 z-50 bg-background/95 backdrop-blur border-b border-border">
+          <div className="container flex items-center justify-between h-16">
+            <a href="/" className="text-2xl font-bold font-serif hover:text-accent transition-colors">
+              The Revamp UG
+            </a>
+          </div>
+        </nav>
+
+        <main className="container py-24 max-w-2xl mx-auto">
+          <div className="text-center space-y-6">
+            <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto">
+              <svg className="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+              </svg>
+            </div>
+
+            <div className="space-y-2">
+              <h1 className="text-4xl font-serif font-bold">Order Confirmed!</h1>
+              <p className="text-lg text-muted-foreground">
+                Thank you for your purchase. Your order has been successfully placed.
+              </p>
+            </div>
+
+            <Card className="text-left">
+              <CardHeader>
+                <CardTitle>Order Details</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className="flex justify-between">
+                  <span className="text-muted-foreground">Order Number</span>
+                  <span className="font-semibold">#RUG-2024-001234</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-muted-foreground">Total Amount</span>
+                  <span className="font-semibold text-accent">${cartTotal.toLocaleString()}</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-muted-foreground">Delivery Address</span>
+                  <span className="font-semibold text-right">
+                    {formData.address}, {formData.city}, {formData.country}
+                  </span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-muted-foreground">Estimated Delivery</span>
+                  <span className="font-semibold">7-10 business days</span>
+                </div>
+              </CardContent>
+            </Card>
+
+            <div className="space-y-3 pt-4">
+              <p className="text-sm text-muted-foreground">
+                A confirmation email has been sent to {formData.email}
+              </p>
+              <div className="flex gap-3 justify-center">
+                <a href="/dashboard" className="inline-block">
+                  <Button variant="outline">View Order</Button>
+                </a>
+                <a href="/collections" className="inline-block">
+                  <Button className="bg-accent hover:bg-accent/90 text-white">Continue Shopping</Button>
+                </a>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-background">
+      {/* Navigation */}
+      <nav className="sticky top-0 z-50 bg-background/95 backdrop-blur border-b border-border">
+        <div className="container flex items-center justify-between h-16">
+          <a href="/" className="text-2xl font-bold font-serif hover:text-accent transition-colors">
+            The Revamp UG
+          </a>
+          <a href="/cart" className="text-sm hover:text-accent transition-colors">
+            ← Back to Cart
+          </a>
+        </div>
+      </nav>
+
+      <main className="container py-12">
+        <div className="grid lg:grid-cols-3 gap-12">
+          {/* Checkout Form */}
+          <div className="lg:col-span-2 space-y-8">
+            {/* Progress */}
+            <div className="flex gap-4">
+              {[
+                { id: "shipping", label: "Shipping" },
+                { id: "payment", label: "Payment" },
+              ].map((s) => (
+                <div
+                  key={s.id}
+                  className={`flex-1 pb-4 border-b-2 transition-colors ${
+                    step === s.id ? "border-accent text-accent" : "border-border text-muted-foreground"
+                  }`}
+                >
+                  <p className="text-sm font-semibold">{s.label}</p>
+                </div>
+              ))}
+            </div>
+
+            {/* Shipping Form */}
+            {step === "shipping" && (
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Truck className="w-5 h-5" />
+                    Shipping Address
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-6">
+                  <div className="grid md:grid-cols-2 gap-4">
+                    <div className="space-y-2">
+                      <Label>First Name</Label>
+                      <Input
+                        name="firstName"
+                        value={formData.firstName}
+                        onChange={handleInputChange}
+                        placeholder="John"
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <Label>Last Name</Label>
+                      <Input
+                        name="lastName"
+                        value={formData.lastName}
+                        onChange={handleInputChange}
+                        placeholder="Doe"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid md:grid-cols-2 gap-4">
+                    <div className="space-y-2">
+                      <Label>Email</Label>
+                      <Input
+                        name="email"
+                        type="email"
+                        value={formData.email}
+                        onChange={handleInputChange}
+                        placeholder="john@example.com"
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <Label>Phone</Label>
+                      <Input
+                        name="phone"
+                        value={formData.phone}
+                        onChange={handleInputChange}
+                        placeholder="+256 123 456 789"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="space-y-2">
+                    <Label>Address</Label>
+                    <Input
+                      name="address"
+                      value={formData.address}
+                      onChange={handleInputChange}
+                      placeholder="123 Main Street"
+                    />
+                  </div>
+
+                  <div className="grid md:grid-cols-3 gap-4">
+                    <div className="space-y-2">
+                      <Label>City</Label>
+                      <Input
+                        name="city"
+                        value={formData.city}
+                        onChange={handleInputChange}
+                        placeholder="Kampala"
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <Label>State/Province</Label>
+                      <Input
+                        name="state"
+                        value={formData.state}
+                        onChange={handleInputChange}
+                        placeholder="State"
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <Label>ZIP Code</Label>
+                      <Input
+                        name="zipCode"
+                        value={formData.zipCode}
+                        onChange={handleInputChange}
+                        placeholder="00100"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="space-y-2">
+                    <Label>Country</Label>
+                    <Input
+                      name="country"
+                      value={formData.country}
+                      onChange={handleInputChange}
+                      placeholder="Uganda"
+                    />
+                  </div>
+
+                  <div className="space-y-2">
+                    <Label>Delivery Notes (Optional)</Label>
+                    <Textarea
+                      name="notes"
+                      value={formData.notes}
+                      onChange={handleInputChange}
+                      placeholder="Any special instructions for delivery..."
+                    />
+                  </div>
+
+                  <Button
+                    onClick={handleShippingSubmit}
+                    className="w-full bg-accent hover:bg-accent/90 text-white h-12"
+                  >
+                    Continue to Payment
+                  </Button>
+                </CardContent>
+              </Card>
+            )}
+
+            {/* Payment Form */}
+            {step === "payment" && (
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <CreditCard className="w-5 h-5" />
+                    Payment Method
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-6">
+                  {/* Payment Method Selection */}
+                  <div className="space-y-3">
+                    {[
+                      { id: "card", label: "Credit/Debit Card", icon: "💳" },
+                      { id: "mobile", label: "Mobile Money", icon: "📱" },
+                      { id: "bank", label: "Bank Transfer", icon: "🏦" },
+                    ].map((method) => (
+                      <button
+                        key={method.id}
+                        onClick={() => setPaymentMethod(method.id as any)}
+                        className={`w-full p-4 rounded-lg border-2 transition-all text-left flex items-center gap-3 ${
+                          paymentMethod === method.id
+                            ? "border-accent bg-accent/10"
+                            : "border-border hover:border-accent/50"
+                        }`}
+                      >
+                        <span className="text-2xl">{method.icon}</span>
+                        <span className="font-medium">{method.label}</span>
+                      </button>
+                    ))}
+                  </div>
+
+                  {/* Card Details */}
+                  {paymentMethod === "card" && (
+                    <div className="space-y-4 pt-4 border-t border-border">
+                      <div className="space-y-2">
+                        <Label>Card Number</Label>
+                        <Input placeholder="1234 5678 9012 3456" />
+                      </div>
+                      <div className="grid grid-cols-2 gap-4">
+                        <div className="space-y-2">
+                          <Label>Expiry Date</Label>
+                          <Input placeholder="MM/YY" />
+                        </div>
+                        <div className="space-y-2">
+                          <Label>CVV</Label>
+                          <Input placeholder="123" />
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Mobile Money */}
+                  {paymentMethod === "mobile" && (
+                    <div className="space-y-4 pt-4 border-t border-border">
+                      <div className="space-y-2">
+                        <Label>Phone Number</Label>
+                        <Input placeholder="+256 123 456 789" />
+                      </div>
+                      <p className="text-sm text-muted-foreground">
+                        You will receive a prompt on your phone to authorize the payment.
+                      </p>
+                    </div>
+                  )}
+
+                  {/* Bank Transfer */}
+                  {paymentMethod === "bank" && (
+                    <div className="space-y-4 pt-4 border-t border-border bg-muted/50 p-4 rounded-lg">
+                      <p className="text-sm text-muted-foreground">
+                        Bank transfer details will be provided after you complete this checkout.
+                      </p>
+                    </div>
+                  )}
+
+                  <div className="flex gap-3 pt-4">
+                    <Button
+                      onClick={() => setStep("shipping")}
+                      variant="outline"
+                      className="flex-1"
+                    >
+                      Back
+                    </Button>
+                    <Button
+                      onClick={handlePaymentSubmit}
+                      disabled={isProcessing}
+                      className="flex-1 bg-accent hover:bg-accent/90 text-white h-12"
+                    >
+                      {isProcessing ? "Processing..." : "Complete Purchase"}
+                    </Button>
+                  </div>
+
+                  <div className="flex items-center gap-2 text-xs text-muted-foreground pt-4 border-t border-border">
+                    <Lock className="w-4 h-4" />
+                    <span>Your payment is secure and encrypted</span>
+                  </div>
+                </CardContent>
+              </Card>
+            )}
+          </div>
+
+          {/* Order Summary */}
+          <div className="space-y-6">
+            <Card>
+              <CardHeader>
+                <CardTitle>Order Summary</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className="space-y-3">
+                  <div className="flex justify-between text-sm">
+                    <span className="text-muted-foreground">Subtotal</span>
+                    <span>${(cartTotal * 0.9).toLocaleString()}</span>
+                  </div>
+                  <div className="flex justify-between text-sm">
+                    <span className="text-muted-foreground">Shipping</span>
+                    <span>FREE</span>
+                  </div>
+                  <div className="flex justify-between text-sm">
+                    <span className="text-muted-foreground">Tax</span>
+                    <span>${Math.round(cartTotal * 0.1).toLocaleString()}</span>
+                  </div>
+                </div>
+
+                <div className="py-4 border-t border-border flex justify-between">
+                  <span className="font-semibold">Total</span>
+                  <span className="text-2xl font-bold text-accent">${cartTotal.toLocaleString()}</span>
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card className="bg-green-50 border-green-200">
+              <CardContent className="pt-6">
+                <p className="text-sm text-green-900">
+                  ✓ Secure checkout powered by Flutterwave. Your payment information is encrypted and safe.
+                </p>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </main>
+    </div>
+  );
+}

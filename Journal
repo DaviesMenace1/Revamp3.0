@@ -1,0 +1,164 @@
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { ArrowRight, Calendar, User } from "lucide-react";
+
+const categories = [
+  { value: "all", label: "All Articles" },
+  { value: "design-education", label: "Design Education" },
+  { value: "material-guides", label: "Material Guides" },
+  { value: "architecture", label: "Architecture" },
+  { value: "wellness", label: "Wellness" },
+  { value: "hospitality", label: "Hospitality" },
+  { value: "travel", label: "Travel Stories" },
+  { value: "trends", label: "Trend Reports" },
+];
+
+const articles = [
+  {
+    id: 1,
+    title: "The Art of Luxury Living: A Design Philosophy",
+    category: "design-education",
+    author: "Sarah Johnson",
+    date: "2024-06-15",
+    excerpt: "Explore the principles that define luxury interior design and how to apply them to your space.",
+  },
+  {
+    id: 2,
+    title: "Sustainable Materials in High-End Design",
+    category: "material-guides",
+    author: "Michael Chen",
+    date: "2024-06-10",
+    excerpt: "Discover premium sustainable materials that don't compromise on luxury or aesthetics.",
+  },
+  {
+    id: 3,
+    title: "Architectural Trends Shaping East Africa",
+    category: "architecture",
+    author: "Emma Okafor",
+    date: "2024-06-05",
+    excerpt: "A deep dive into contemporary architecture movements and their influence on regional design.",
+  },
+  {
+    id: 4,
+    title: "Wellness Spaces: Designing for Health and Happiness",
+    category: "wellness",
+    author: "Dr. Lisa Mwangi",
+    date: "2024-05-28",
+    excerpt: "How thoughtful design can create spaces that promote physical and mental wellbeing.",
+  },
+  {
+    id: 5,
+    title: "Luxury Hospitality Design: Creating Unforgettable Experiences",
+    category: "hospitality",
+    author: "James Thompson",
+    date: "2024-05-20",
+    excerpt: "Behind the scenes of designing world-class hospitality spaces that leave lasting impressions.",
+  },
+  {
+    id: 6,
+    title: "Travel Inspiration: Design Lessons from Global Luxury Hotels",
+    category: "travel",
+    author: "Sophie Laurent",
+    date: "2024-05-15",
+    excerpt: "Discover design inspiration from the world's most luxurious hotel destinations.",
+  },
+];
+
+export default function Journal() {
+  const [selectedCategory, setSelectedCategory] = useState("all");
+
+  const filteredArticles = articles.filter(
+    (article) => selectedCategory === "all" || article.category === selectedCategory
+  );
+
+  return (
+    <div className="min-h-screen bg-background">
+      {/* Header */}
+      <div className="bg-muted/30 py-16">
+        <div className="container space-y-8">
+          <div className="text-center space-y-4">
+            <h1 className="text-5xl md:text-6xl font-serif font-bold">The Revamp Journal</h1>
+            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+              Insights, inspiration, and expertise in luxury design and architecture
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* Featured Article */}
+      <div className="container py-16">
+        <div className="grid md:grid-cols-2 gap-12 items-center">
+          <div className="h-96 bg-muted rounded-lg"></div>
+          <div className="space-y-6">
+            <div>
+              <span className="text-xs font-semibold text-accent uppercase tracking-wider">Featured</span>
+              <h2 className="text-4xl font-serif font-bold mt-2">The Art of Luxury Living</h2>
+              <p className="text-muted-foreground mt-4">
+                Explore the principles that define luxury interior design and how to apply them to your space.
+              </p>
+            </div>
+            <div className="flex items-center gap-6 text-sm text-muted-foreground">
+              <div className="flex items-center gap-2">
+                <User className="w-4 h-4" />
+                <span>Sarah Johnson</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Calendar className="w-4 h-4" />
+                <span>June 15, 2024</span>
+              </div>
+            </div>
+            <Button className="bg-accent hover:bg-accent/90 text-white">
+              Read Article <ArrowRight className="ml-2 w-4 h-4" />
+            </Button>
+          </div>
+        </div>
+      </div>
+
+      {/* Category Filter */}
+      <div className="container py-12 border-t border-border">
+        <div className="flex items-center justify-between mb-8">
+          <h3 className="text-lg font-semibold">Articles</h3>
+          <Select value={selectedCategory} onValueChange={setSelectedCategory}>
+            <SelectTrigger className="w-48">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {categories.map((cat) => (
+                <SelectItem key={cat.value} value={cat.value}>
+                  {cat.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+
+        {/* Articles Grid */}
+        <div className="grid md:grid-cols-2 gap-8">
+          {filteredArticles.map((article) => (
+            <Card key={article.id} className="overflow-hidden hover:shadow-lg transition-shadow cursor-pointer group">
+              <div className="h-48 bg-muted group-hover:bg-muted/80 transition-colors"></div>
+              <CardHeader>
+                <div className="flex items-start justify-between mb-2">
+                  <span className="text-xs font-semibold text-accent uppercase tracking-wider">
+                    {article.category.replace("-", " ")}
+                  </span>
+                  <span className="text-xs text-muted-foreground">{article.date}</span>
+                </div>
+                <CardTitle className="font-serif text-xl">{article.title}</CardTitle>
+                <CardDescription className="text-sm text-muted-foreground">{article.author}</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm text-muted-foreground mb-4 line-clamp-2">{article.excerpt}</p>
+                <Button variant="ghost" className="text-accent p-0 text-sm">
+                  Read More <ArrowRight className="ml-2 w-3 h-3" />
+                </Button>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}

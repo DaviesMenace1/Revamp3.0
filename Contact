@@ -1,0 +1,211 @@
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Mail, Phone, MapPin, Clock } from "lucide-react";
+import { toast } from "sonner";
+
+const services = [
+  "Architecture",
+  "Interior Design",
+  "Global Sourcing",
+  "Procurement",
+  "White Glove Installation",
+  "Project Management",
+];
+
+export default function Contact() {
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    service: "",
+    message: "",
+  });
+
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+
+    try {
+      // Simulate API call
+      await new Promise((resolve) => setTimeout(resolve, 1000));
+      toast.success("Thank you! We'll be in touch soon.");
+      setFormData({ name: "", email: "", phone: "", service: "", message: "" });
+    } catch (error) {
+      toast.error("Something went wrong. Please try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-background">
+      {/* Header */}
+      <div className="bg-muted/30 py-16">
+        <div className="container space-y-8">
+          <div className="text-center space-y-4">
+            <h1 className="text-5xl md:text-6xl font-serif font-bold">Get in Touch</h1>
+            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+              Schedule a consultation or inquire about our services
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* Contact Section */}
+      <div className="container py-24">
+        <div className="grid md:grid-cols-3 gap-12">
+          {/* Contact Info */}
+          <div className="space-y-8">
+            <div>
+              <h3 className="text-lg font-semibold mb-6">Contact Information</h3>
+              <div className="space-y-6">
+                <div className="flex gap-4">
+                  <Phone className="w-5 h-5 text-accent flex-shrink-0 mt-1" />
+                  <div>
+                    <p className="font-semibold">Phone</p>
+                    <p className="text-muted-foreground">+256 (0) 123 456 789</p>
+                  </div>
+                </div>
+
+                <div className="flex gap-4">
+                  <Mail className="w-5 h-5 text-accent flex-shrink-0 mt-1" />
+                  <div>
+                    <p className="font-semibold">Email</p>
+                    <p className="text-muted-foreground">hello@revampug.com</p>
+                  </div>
+                </div>
+
+                <div className="flex gap-4">
+                  <MapPin className="w-5 h-5 text-accent flex-shrink-0 mt-1" />
+                  <div>
+                    <p className="font-semibold">Address</p>
+                    <p className="text-muted-foreground">Kampala, Uganda</p>
+                  </div>
+                </div>
+
+                <div className="flex gap-4">
+                  <Clock className="w-5 h-5 text-accent flex-shrink-0 mt-1" />
+                  <div>
+                    <p className="font-semibold">Hours</p>
+                    <p className="text-muted-foreground">Mon - Fri: 9:00 AM - 6:00 PM</p>
+                    <p className="text-muted-foreground">Sat: 10:00 AM - 4:00 PM</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Quick Links */}
+            <div>
+              <h3 className="text-lg font-semibold mb-4">Quick Links</h3>
+              <ul className="space-y-2 text-muted-foreground">
+                <li>
+                  <a href="/projects" className="hover:text-accent transition-colors">
+                    View Projects
+                  </a>
+                </li>
+                <li>
+                  <a href="/services" className="hover:text-accent transition-colors">
+                    Our Services
+                  </a>
+                </li>
+                <li>
+                  <a href="/journal" className="hover:text-accent transition-colors">
+                    Read Journal
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          {/* Contact Form */}
+          <div className="md:col-span-2">
+            <Card className="border-border">
+              <CardHeader>
+                <CardTitle className="font-serif text-2xl">Send us a Message</CardTitle>
+                <CardDescription>We'll respond within 24 hours</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <form onSubmit={handleSubmit} className="space-y-6">
+                  <div className="grid md:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-sm font-medium mb-2">Name</label>
+                      <Input
+                        type="text"
+                        placeholder="Your name"
+                        value={formData.name}
+                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                        required
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium mb-2">Email</label>
+                      <Input
+                        type="email"
+                        placeholder="your@email.com"
+                        value={formData.email}
+                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                        required
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid md:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-sm font-medium mb-2">Phone</label>
+                      <Input
+                        type="tel"
+                        placeholder="+256 (0) 123 456 789"
+                        value={formData.phone}
+                        onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium mb-2">Service Interest</label>
+                      <Select value={formData.service} onValueChange={(value) => setFormData({ ...formData, service: value })}>
+                        <SelectTrigger>
+                          <SelectValue placeholder="Select a service" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {services.map((service) => (
+                            <SelectItem key={service} value={service}>
+                              {service}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-sm font-medium mb-2">Message</label>
+                    <Textarea
+                      placeholder="Tell us about your project..."
+                      value={formData.message}
+                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                      rows={6}
+                      required
+                    />
+                  </div>
+
+                  <Button
+                    type="submit"
+                    className="w-full bg-accent hover:bg-accent/90 text-white"
+                    disabled={isSubmitting}
+                  >
+                    {isSubmitting ? "Sending..." : "Send Message"}
+                  </Button>
+                </form>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

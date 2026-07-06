@@ -1,0 +1,148 @@
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
+
+const services = [
+  {
+    id: 1,
+    title: "Architecture",
+    description: "Residential and commercial design",
+    benefits: ["Custom design solutions", "3D visualization", "Project management", "Regulatory compliance"],
+    process: ["Consultation", "Concept design", "Detailed drawings", "Construction oversight"],
+  },
+  {
+    id: 2,
+    title: "Interior Design",
+    description: "Curated spaces and styling",
+    benefits: ["Space planning", "Color consultation", "Furniture selection", "Lighting design"],
+    process: ["Space assessment", "Mood board creation", "Design proposal", "Installation"],
+  },
+  {
+    id: 3,
+    title: "Global Sourcing",
+    description: "Premium materials and furnishings",
+    benefits: ["International suppliers", "Quality assurance", "Custom orders", "Logistics"],
+    process: ["Requirements gathering", "Supplier selection", "Procurement", "Delivery"],
+  },
+  {
+    id: 4,
+    title: "Procurement",
+    description: "Sourcing and purchasing",
+    benefits: ["Competitive pricing", "Supplier vetting", "Contract negotiation", "Quality control"],
+    process: ["Specification", "Bidding", "Selection", "Purchase order"],
+  },
+  {
+    id: 5,
+    title: "White Glove Installation",
+    description: "Professional installation services",
+    benefits: ["Expert installers", "Damage protection", "Site cleanup", "Warranty"],
+    process: ["Scheduling", "Preparation", "Installation", "Final inspection"],
+  },
+  {
+    id: 6,
+    title: "Project Management",
+    description: "End-to-end project coordination",
+    benefits: ["Timeline management", "Budget control", "Vendor coordination", "Quality oversight"],
+    process: ["Planning", "Execution", "Monitoring", "Completion"],
+  },
+];
+
+export default function Services() {
+  return (
+    <div className="min-h-screen bg-background">
+      {/* Header */}
+      <div className="bg-muted/30 py-16">
+        <div className="container space-y-8">
+          <div className="text-center space-y-4">
+            <h1 className="text-5xl md:text-6xl font-serif font-bold">Our Services</h1>
+            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+              Comprehensive luxury design and procurement solutions
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* Services Grid */}
+      <div className="container py-24 space-y-24">
+        {services.map((service, index) => (
+          <div key={service.id}>
+            <div className="grid md:grid-cols-2 gap-12 items-center">
+              {index % 2 === 0 ? (
+                <>
+                  <div className="space-y-8">
+                    <div>
+                      <h2 className="text-4xl font-serif font-bold mb-4">{service.title}</h2>
+                      <p className="text-lg text-muted-foreground">{service.description}</p>
+                    </div>
+
+                    <div>
+                      <h3 className="text-lg font-semibold mb-4">Benefits</h3>
+                      <ul className="space-y-3">
+                        {service.benefits.map((benefit, i) => (
+                          <li key={i} className="flex items-center gap-3">
+                            <CheckCircle2 className="w-5 h-5 text-accent flex-shrink-0" />
+                            <span>{benefit}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <Button className="bg-accent hover:bg-accent/90 text-white">
+                      Learn More <ArrowRight className="ml-2 w-4 h-4" />
+                    </Button>
+                  </div>
+
+                  <div className="h-96 bg-muted rounded-lg"></div>
+                </>
+              ) : (
+                <>
+                  <div className="h-96 bg-muted rounded-lg"></div>
+
+                  <div className="space-y-8">
+                    <div>
+                      <h2 className="text-4xl font-serif font-bold mb-4">{service.title}</h2>
+                      <p className="text-lg text-muted-foreground">{service.description}</p>
+                    </div>
+
+                    <div>
+                      <h3 className="text-lg font-semibold mb-4">Our Process</h3>
+                      <div className="space-y-4">
+                        {service.process.map((step, i) => (
+                          <div key={i} className="flex gap-4">
+                            <div className="flex-shrink-0 w-8 h-8 rounded-full bg-accent text-white flex items-center justify-center font-semibold">
+                              {i + 1}
+                            </div>
+                            <div className="pt-1">{step}</div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    <Button className="bg-accent hover:bg-accent/90 text-white">
+                      Get Started <ArrowRight className="ml-2 w-4 h-4" />
+                    </Button>
+                  </div>
+                </>
+              )}
+            </div>
+
+            {index < services.length - 1 && <div className="mt-24 border-t border-border"></div>}
+          </div>
+        ))}
+      </div>
+
+      {/* CTA */}
+      <section className="py-24 bg-muted/30">
+        <div className="container text-center space-y-8">
+          <h2 className="text-4xl font-serif font-bold">Ready to Transform Your Space?</h2>
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+            Schedule a consultation with our design experts to discuss your luxury living vision.
+          </p>
+          <Button size="lg" className="bg-accent hover:bg-accent/90 text-white">
+            Book Consultation <ArrowRight className="ml-2 w-4 h-4" />
+          </Button>
+        </div>
+      </section>
+    </div>
+  );
+}

@@ -1,0 +1,54 @@
+import { Navbar } from '@/components/navigation/navbar'
+import { Footer } from '@/components/navigation/footer'
+import { HeroSection } from '@/components/home/hero-section'
+import { ArchitecturePreview } from '@/components/home/architecture-preview'
+import { InteriorDesignPreview } from '@/components/home/interior-design-preview'
+import { CategoriesPreview } from '@/components/home/categories-preview'
+import { AboutPreview } from '@/components/home/about-preview'
+import { NewArrivals } from '@/components/home/new-arrivals'
+import { FeaturedProjects } from '@/components/home/featured-projects'
+import { JournalPreview } from '@/components/home/journal-preview'
+import { CatalogCTA } from '@/components/home/catalog-cta'
+import { NewsletterCTA } from '@/components/home/newsletter-cta'
+
+export default function Home() {
+  return (
+    <div className="min-h-screen flex flex-col">
+      <Navbar />
+      
+      <main className="flex-grow pt-20">
+        {/* Hero Section */}
+        <HeroSection />
+        
+        {/* Architecture Preview */}
+        <ArchitecturePreview />
+        
+        {/* Interior Design Preview */}
+        <InteriorDesignPreview />
+        
+        {/* Categories Preview */}
+        <CategoriesPreview />
+        
+        {/* About Preview */}
+        <AboutPreview />
+        
+        {/* New Arrivals */}
+        <NewArrivals />
+        
+        {/* Featured Projects */}
+        <FeaturedProjects />
+        
+        {/* Journal Preview */}
+        <JournalPreview />
+        
+        {/* Catalog CTA */}
+        <CatalogCTA />
+        
+        {/* Newsletter CTA */}
+        <NewsletterCTA />
+      </main>
+      
+      <Footer />
+    </div>
+  )
+}

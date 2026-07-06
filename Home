@@ -1,0 +1,546 @@
+import { useState, useEffect } from "react";
+import { useAuth } from "@/_core/hooks/useAuth";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Loader2, ArrowRight, ChevronLeft, ChevronRight, Heart, Star, ShoppingBag } from "lucide-react";
+
+/**
+ * Premium luxury homepage with enhanced visual design
+ * Features: Hero slideshow, service cards, featured projects, collections, testimonials, newsletter
+ */
+export default function Home() {
+  const { user, loading, isAuthenticated, logout } = useAuth();
+  const [email, setEmail] = useState("");
+  const [currentSlide, setCurrentSlide] = useState(0);
+  const [autoPlay, setAutoPlay] = useState(true);
+
+  // Hero slides data
+  const heroSlides = [
+    {
+      title: "Luxury Living Redefined",
+      subtitle: "Discover architectural excellence and refined interiors",
+      cta: "Explore Architecture",
+      gradient: "from-slate-900/80 via-slate-800/60 to-transparent",
+    },
+    {
+      title: "Interior Design Excellence",
+      subtitle: "Bespoke solutions for refined spaces",
+      cta: "View Collections",
+      gradient: "from-amber-900/80 via-amber-800/60 to-transparent",
+    },
+    {
+      title: "Global Procurement",
+      subtitle: "Access premium materials and furnishings worldwide",
+      cta: "Start Sourcing",
+      gradient: "from-stone-900/80 via-stone-800/60 to-transparent",
+    },
+  ];
+
+  // Auto-play hero slides
+  useEffect(() => {
+    if (!autoPlay) return;
+    const interval = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % heroSlides.length);
+    }, 5000);
+    return () => clearInterval(interval);
+  }, [autoPlay, heroSlides.length]);
+
+  const nextSlide = () => {
+    setCurrentSlide((prev) => (prev + 1) % heroSlides.length);
+    setAutoPlay(false);
+  };
+
+  const prevSlide = () => {
+    setCurrentSlide((prev) => (prev - 1 + heroSlides.length) % heroSlides.length);
+    setAutoPlay(false);
+  };
+
+  const currentHeroSlide = heroSlides[currentSlide];
+
+  // Services data
+  const services = [
+    {
+      title: "Architecture",
+      description: "Bespoke architectural solutions for luxury homes",
+      image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=400&h=300&fit=crop",
+    },
+    {
+      title: "Interior Design",
+      description: "Transform spaces into refined sanctuaries",
+      image: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&h=300&fit=crop",
+    },
+    {
+      title: "Global Sourcing",
+      description: "Premium materials from around the world",
+      image: "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=400&h=300&fit=crop",
+    },
+    {
+      title: "Installation",
+      description: "White-glove installation services",
+      image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=400&h=300&fit=crop",
+    },
+  ];
+
+  // Featured projects
+  const projects = [
+    { title: "Modern Penthouse", category: "Residential", year: 2024 },
+    { title: "Corporate Headquarters", category: "Commercial", year: 2023 },
+    { title: "Luxury Resort", category: "Hospitality", year: 2023 },
+    { title: "Heritage Renovation", category: "Residential", year: 2024 },
+  ];
+
+  // Collections
+  const collections = [
+    { name: "Living Room", count: 245 },
+    { name: "Dining", count: 189 },
+    { name: "Bedroom", count: 156 },
+    { name: "Lighting", count: 267 },
+  ];
+
+  // Testimonials
+  const testimonials = [
+    {
+      name: "Sarah Johnson",
+      role: "Luxury Home Owner",
+      text: "The Revamp UG transformed our vision into reality. Exceptional attention to detail.",
+      rating: 5,
+    },
+    {
+      name: "Michael Chen",
+      role: "Corporate Executive",
+      text: "Professional, timely, and delivered beyond expectations. Highly recommended.",
+      rating: 5,
+    },
+    {
+      name: "Emma Okafor",
+      role: "Interior Enthusiast",
+      text: "Their curated collections and expertise in luxury design are unmatched.",
+      rating: 5,
+    },
+  ];
+
+  return (
+    <div className="min-h-screen bg-background text-foreground">
+      {/* Navigation */}
+      <nav className="sticky top-0 z-50 bg-background/95 backdrop-blur border-b border-border">
+        <div className="container flex items-center justify-between h-16">
+          <a href="/" className="text-2xl font-bold font-serif hover:text-accent transition-colors">
+            The Revamp UG
+          </a>
+          <div className="hidden md:flex items-center gap-8 text-sm">
+            <a href="/projects" className="hover:text-accent transition-colors">
+              Projects
+            </a>
+            <a href="/collections" className="hover:text-accent transition-colors">
+              Collections
+            </a>
+            <a href="/services" className="hover:text-accent transition-colors">
+              Services
+            </a>
+            <a href="/journal" className="hover:text-accent transition-colors">
+              Journal
+            </a>
+            <a href="/contact" className="hover:text-accent transition-colors">
+              Contact
+            </a>
+          </div>
+          <div className="flex items-center gap-4">
+            {isAuthenticated ? (
+              <div className="text-sm">{user?.name || "User"}</div>
+            ) : (
+              <Button variant="outline">Sign In</Button>
+            )}
+          </div>
+        </div>
+      </nav>
+
+      {/* Hero Section with Slideshow */}
+      <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+        {/* Slides */}
+        {heroSlides.map((slide, idx) => (
+          <div
+            key={idx}
+            className={`absolute inset-0 transition-opacity duration-1000 ${
+              idx === currentSlide ? "opacity-100" : "opacity-0"
+            }`}
+          >
+            <div className={`absolute inset-0 bg-gradient-to-r ${slide.gradient}`} />
+          </div>
+        ))}
+
+        {/* Content */}
+        <div className="relative z-10 text-center space-y-8 px-4 max-w-3xl">
+          <h1 className="text-5xl md:text-7xl font-serif font-bold tracking-tight text-white">
+            {currentHeroSlide.title}
+          </h1>
+          <p className="text-xl md:text-2xl text-white/90 font-light">{currentHeroSlide.subtitle}</p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center pt-8">
+            <a href="/contact" className="inline-block">
+              <Button size="lg" className="bg-accent hover:bg-accent/90 text-white">
+                {currentHeroSlide.cta} <ArrowRight className="ml-2 w-4 h-4" />
+              </Button>
+            </a>
+            <a href="/projects" className="inline-block">
+              <Button size="lg" variant="outline" className="text-white border-white hover:bg-white/10">
+                Explore Projects
+              </Button>
+            </a>
+          </div>
+        </div>
+
+        {/* Hero Controls */}
+        <div className="absolute bottom-8 left-0 right-0 flex justify-center items-center gap-4 z-20">
+          <button
+            onClick={prevSlide}
+            className="p-2 rounded-full bg-white/20 hover:bg-white/40 transition-colors"
+          >
+            <ChevronLeft size={24} className="text-white" />
+          </button>
+
+          <div className="flex gap-2">
+            {heroSlides.map((_, idx) => (
+              <button
+                key={idx}
+                onClick={() => {
+                  setCurrentSlide(idx);
+                  setAutoPlay(false);
+                }}
+                className={`h-2 rounded-full transition-all ${
+                  idx === currentSlide ? "bg-accent w-8" : "bg-white/40 w-2 hover:bg-white/60"
+                }`}
+              />
+            ))}
+          </div>
+
+          <button
+            onClick={nextSlide}
+            className="p-2 rounded-full bg-white/20 hover:bg-white/40 transition-colors"
+          >
+            <ChevronRight size={24} className="text-white" />
+          </button>
+        </div>
+      </section>
+
+      {/* Services Preview */}
+      <section className="py-24 px-4 bg-background">
+        <div className="container space-y-16">
+          <div className="text-center space-y-4">
+            <h2 className="text-5xl font-serif font-bold">Architectural Mastery</h2>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+              From conceptual design to structural excellence, we craft spaces that inspire
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {services.map((service, i) => (
+              <Card
+                key={i}
+                className="group cursor-pointer hover:shadow-lg hover:border-accent transition-all overflow-hidden"
+              >
+                <div className="relative overflow-hidden bg-muted h-48">
+                  <img
+                    src={service.image}
+                    alt={service.title}
+                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                  />
+                </div>
+                <CardHeader className="pb-4">
+                  <CardTitle className="font-serif text-xl">{service.title}</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-muted-foreground text-sm">{service.description}</p>
+                  <div className="mt-4 flex items-center text-accent text-sm font-medium group-hover:gap-2 transition-all gap-1">
+                    Learn more <ArrowRight className="w-3 h-3" />
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+
+          <div className="text-center pt-8">
+            <a href="/services" className="inline-block">
+              <Button size="lg" className="bg-accent hover:bg-accent/90 text-white">
+                Explore All Services <ArrowRight className="ml-2 w-4 h-4" />
+              </Button>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* Featured Projects */}
+      <section className="py-24 px-4 bg-muted/30">
+        <div className="container space-y-16">
+          <div className="text-center space-y-4">
+            <h2 className="text-5xl font-serif font-bold">Featured Projects</h2>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+              Discover our portfolio of refined spaces and architectural excellence
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {projects.map((project, i) => (
+              <Card
+                key={i}
+                className="overflow-hidden hover:shadow-lg transition-shadow group cursor-pointer"
+              >
+                <div className="relative overflow-hidden bg-muted h-64">
+                  <div className="absolute inset-0 bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center group-hover:from-primary/30 group-hover:to-accent/30 transition-all" />
+                  <div className="absolute bottom-4 left-4">
+                    <span className="text-xs font-semibold text-accent uppercase tracking-wider">
+                      {project.category}
+                    </span>
+                  </div>
+                </div>
+                <CardHeader>
+                  <CardTitle className="font-serif">{project.title}</CardTitle>
+                  <CardDescription>{project.year}</CardDescription>
+                </CardHeader>
+              </Card>
+            ))}
+          </div>
+
+          <div className="text-center pt-8">
+            <a href="/projects" className="inline-block">
+              <Button size="lg" className="bg-accent hover:bg-accent/90 text-white">
+                View All Projects <ArrowRight className="ml-2 w-4 h-4" />
+              </Button>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* New Arrivals */}
+      <section className="py-24 px-4 bg-background">
+        <div className="container space-y-16">
+          <div className="text-center space-y-4">
+            <h2 className="text-5xl font-serif font-bold">New Arrivals</h2>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+              Discover the latest additions to our luxury collections
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {[
+              { name: "Modern Sofa Set", price: "$4,500", image: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=400&h=400&fit=crop" },
+              { name: "Designer Dining Table", price: "$3,200", image: "https://images.unsplash.com/photo-1567538096051-b6643b8e8a18?w=400&h=400&fit=crop" },
+              { name: "Luxury Chandelier", price: "$2,800", image: "https://images.unsplash.com/photo-1565636192335-14c46fa1120d?w=400&h=400&fit=crop" },
+              { name: "Premium Bed Frame", price: "$5,100", image: "https://images.unsplash.com/photo-1540932239986-310128078ceb?w=400&h=400&fit=crop" },
+            ].map((product, i) => (
+              <Card key={i} className="group cursor-pointer hover:shadow-lg transition-all overflow-hidden">
+                <div className="relative overflow-hidden bg-muted h-64">
+                  <img
+                    src={product.image}
+                    alt={product.name}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                  />
+                  <div className="absolute top-4 right-4 bg-accent text-accent-foreground px-3 py-1 rounded-full text-xs font-semibold">
+                    NEW
+                  </div>
+                  <button className="absolute bottom-4 right-4 p-2 bg-white/90 hover:bg-white rounded-full shadow-lg transition-all opacity-0 group-hover:opacity-100">
+                    <Heart className="w-5 h-5 text-accent" />
+                  </button>
+                </div>
+                <CardHeader>
+                  <CardTitle className="font-serif text-lg">{product.name}</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="flex items-center justify-between">
+                    <span className="text-lg font-semibold text-accent">{product.price}</span>
+                    <button className="p-2 hover:bg-muted rounded-full transition-colors">
+                      <ShoppingBag className="w-4 h-4" />
+                    </button>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+
+          <div className="text-center pt-8">
+            <a href="/collections" className="inline-block">
+              <Button size="lg" className="bg-accent hover:bg-accent/90 text-white">
+                Shop All Products <ArrowRight className="ml-2 w-4 h-4" />
+              </Button>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* Collections Preview */}
+      <section className="py-24 px-4 bg-muted/30">
+        <div className="container space-y-16">
+          <div className="text-center space-y-4">
+            <h2 className="text-5xl font-serif font-bold">Shop by Collection</h2>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+              Browse our curated collections of luxury furnishings and decor
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {collections.map((collection, i) => (
+              <Card key={i} className="group cursor-pointer hover:shadow-lg transition-all">
+                <div className="relative overflow-hidden bg-muted aspect-square flex items-center justify-center group-hover:bg-muted/80 transition-colors">
+                  <div className="text-center">
+                    <div className="text-5xl font-serif font-bold text-primary/40 mb-2">
+                      {collection.name.charAt(0)}
+                    </div>
+                    <p className="text-sm text-muted-foreground">{collection.count} items</p>
+                  </div>
+                </div>
+                <CardHeader>
+                  <CardTitle className="font-serif">{collection.name}</CardTitle>
+                </CardHeader>
+              </Card>
+            ))}
+          </div>
+
+          <div className="text-center pt-8">
+            <a href="/collections" className="inline-block">
+              <Button size="lg" className="bg-accent hover:bg-accent/90 text-white">
+                Explore Collections <ArrowRight className="ml-2 w-4 h-4" />
+              </Button>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* Testimonials */}
+      <section className="py-24 px-4 bg-muted/30">
+        <div className="container space-y-16">
+          <div className="text-center space-y-4">
+            <h2 className="text-5xl font-serif font-bold">Client Testimonials</h2>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+              What our clients say about their experience with us
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            {testimonials.map((testimonial, i) => (
+              <Card key={i} className="hover:shadow-lg transition-shadow">
+                <CardHeader>
+                  <div className="flex gap-1 mb-4">
+                    {[...Array(testimonial.rating)].map((_, j) => (
+                      <Star key={j} className="w-4 h-4 fill-accent text-accent" />
+                    ))}
+                  </div>
+                  <p className="text-foreground italic mb-4">"{testimonial.text}"</p>
+                  <CardTitle className="font-serif text-lg">{testimonial.name}</CardTitle>
+                  <CardDescription>{testimonial.role}</CardDescription>
+                </CardHeader>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Newsletter CTA */}
+      <section className="py-24 px-4 bg-primary text-primary-foreground">
+        <div className="container max-w-2xl text-center space-y-8">
+          <div className="space-y-4">
+            <h2 className="text-5xl font-serif font-bold">Stay Updated</h2>
+            <p className="text-lg opacity-90">
+              Subscribe to our newsletter for luxury design insights and exclusive offers
+            </p>
+          </div>
+
+          <div className="flex flex-col sm:flex-row gap-3">
+            <Input
+              type="email"
+              placeholder="Enter your email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              className="bg-primary-foreground text-primary"
+            />
+            <Button className="bg-accent hover:bg-accent/90 text-white whitespace-nowrap">
+              Subscribe <ArrowRight className="ml-2 w-4 h-4" />
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-24 bg-muted/30">
+        <div className="container text-center space-y-8">
+          <h2 className="text-5xl font-serif font-bold">Ready to Transform Your Space?</h2>
+          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+            Schedule a consultation with our design experts to discuss your luxury living vision.
+          </p>
+          <a href="/contact" className="inline-block">
+            <Button size="lg" className="bg-accent hover:bg-accent/90 text-white">
+              Book Consultation <ArrowRight className="ml-2 w-4 h-4" />
+            </Button>
+          </a>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-primary text-primary-foreground py-16">
+        <div className="container">
+          <div className="grid md:grid-cols-4 gap-12 mb-12">
+            <div className="space-y-4">
+              <h3 className="font-serif text-lg font-bold">The Revamp UG</h3>
+              <p className="text-sm opacity-80">Luxury architecture and interior design platform.</p>
+            </div>
+            <div className="space-y-4">
+              <h4 className="font-semibold">Services</h4>
+              <ul className="space-y-2 text-sm opacity-80">
+                <li>
+                  <a href="/services" className="hover:opacity-100">
+                    Architecture
+                  </a>
+                </li>
+                <li>
+                  <a href="/services" className="hover:opacity-100">
+                    Interior Design
+                  </a>
+                </li>
+                <li>
+                  <a href="/services" className="hover:opacity-100">
+                    Procurement
+                  </a>
+                </li>
+              </ul>
+            </div>
+            <div className="space-y-4">
+              <h4 className="font-semibold">Company</h4>
+              <ul className="space-y-2 text-sm opacity-80">
+                <li>
+                  <a href="/" className="hover:opacity-100">
+                    About
+                  </a>
+                </li>
+                <li>
+                  <a href="/projects" className="hover:opacity-100">
+                    Projects
+                  </a>
+                </li>
+                <li>
+                  <a href="/contact" className="hover:opacity-100">
+                    Contact
+                  </a>
+                </li>
+              </ul>
+            </div>
+            <div className="space-y-4">
+              <h4 className="font-semibold">Contact</h4>
+              <div className="space-y-2 text-sm opacity-80">
+                <div className="flex items-center gap-2">
+                  <span>📞</span>
+                  <span>+256 (0) 123 456 789</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span>📧</span>
+                  <span>hello@revampug.com</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="border-t border-primary-foreground/20 pt-8 text-center text-sm opacity-80">
+            <p>&copy; 2024 The Revamp UG. All rights reserved.</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}

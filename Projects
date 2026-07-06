@@ -1,0 +1,178 @@
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { ArrowRight, Search } from "lucide-react";
+
+const categories = [
+  { value: "all", label: "All Projects" },
+  { value: "residential", label: "Residential" },
+  { value: "commercial", label: "Commercial" },
+  { value: "hospitality", label: "Hospitality" },
+  { value: "office", label: "Office" },
+  { value: "renovation", label: "Renovation" },
+];
+
+const projects = [
+  {
+    id: 1,
+    title: "Luxury Penthouse",
+    category: "residential",
+    location: "Kampala, Uganda",
+    year: 2024,
+    image: "penthouse",
+  },
+  {
+    id: 2,
+    title: "Corporate Headquarters",
+    category: "commercial",
+    location: "Nairobi, Kenya",
+    year: 2023,
+    image: "corporate",
+  },
+  {
+    id: 3,
+    title: "Boutique Hotel",
+    category: "hospitality",
+    location: "Zanzibar, Tanzania",
+    year: 2023,
+    image: "hotel",
+  },
+  {
+    id: 4,
+    title: "Modern Office Space",
+    category: "office",
+    location: "Kampala, Uganda",
+    year: 2024,
+    image: "office",
+  },
+  {
+    id: 5,
+    title: "Heritage Renovation",
+    category: "renovation",
+    location: "Entebbe, Uganda",
+    year: 2023,
+    image: "renovation",
+  },
+  {
+    id: 6,
+    title: "Residential Complex",
+    category: "residential",
+    location: "Dar es Salaam, Tanzania",
+    year: 2024,
+    image: "complex",
+  },
+];
+
+export default function Projects() {
+  const [selectedCategory, setSelectedCategory] = useState("all");
+  const [searchQuery, setSearchQuery] = useState("");
+
+  const filteredProjects = projects.filter((project) => {
+    const matchesCategory = selectedCategory === "all" || project.category === selectedCategory;
+    const matchesSearch =
+      project.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      project.location.toLowerCase().includes(searchQuery.toLowerCase());
+    return matchesCategory && matchesSearch;
+  });
+
+  return (
+    <div className="min-h-screen bg-background">
+      {/* Header */}
+      <div className="bg-muted/30 py-16">
+        <div className="container space-y-8">
+          <div className="text-center space-y-4">
+            <h1 className="text-5xl md:text-6xl font-serif font-bold">Our Projects</h1>
+            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+              Explore our portfolio of luxury architecture and design projects across East Africa
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* Filters */}
+      <div className="container py-12 space-y-6">
+        <div className="grid md:grid-cols-3 gap-4">
+          <div className="relative">
+            <Search className="absolute left-3 top-3 w-4 h-4 text-muted-foreground" />
+            <Input
+              placeholder="Search projects..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="pl-10"
+            />
+          </div>
+
+          <Select value={selectedCategory} onValueChange={setSelectedCategory}>
+            <SelectTrigger>
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {categories.map((cat) => (
+                <SelectItem key={cat.value} value={cat.value}>
+                  {cat.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+
+          <Button variant="outline" className="w-full">
+            More Filters
+          </Button>
+        </div>
+
+        <p className="text-sm text-muted-foreground">
+          Showing {filteredProjects.length} of {projects.length} projects
+        </p>
+      </div>
+
+      {/* Projects Grid */}
+      <div className="container pb-24">
+        {filteredProjects.length > 0 ? (
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {filteredProjects.map((project) => (
+              <Card key={project.id} className="overflow-hidden hover:shadow-lg transition-shadow cursor-pointer group">
+                <div className="relative overflow-hidden bg-muted aspect-video group-hover:bg-muted/80 transition-colors">
+                  <div className="absolute inset-0 bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center">
+                    <div className="text-center">
+                      <div className="text-4xl font-serif font-bold text-primary/40">{project.image}</div>
+                    </div>
+                  </div>
+                </div>
+                <CardHeader>
+                  <div className="flex items-start justify-between mb-2">
+                    <span className="text-xs font-semibold text-accent uppercase tracking-wider">
+                      {project.category}
+                    </span>
+                    <span className="text-xs text-muted-foreground">{project.year}</span>
+                  </div>
+                  <CardTitle className="font-serif text-xl">{project.title}</CardTitle>
+                  <CardDescription>{project.location}</CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <Button variant="ghost" className="text-accent p-0">
+                    View Project <ArrowRight className="ml-2 w-4 h-4" />
+                  </Button>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        ) : (
+          <div className="text-center py-24">
+            <p className="text-lg text-muted-foreground mb-4">No projects found matching your criteria</p>
+            <Button
+              variant="outline"
+              onClick={() => {
+                setSelectedCategory("all");
+                setSearchQuery("");
+              }}
+            >
+              Clear Filters
+            </Button>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
